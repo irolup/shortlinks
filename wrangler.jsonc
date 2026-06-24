@@ -5,11 +5,12 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "shortlinks",
-	"main": "src/index.ts",
+	"main": "src/index.tsx",
 	"compatibility_date": "2026-06-23",
 	"assets": {
 		"binding": "ASSETS",
-		"directory": "./public"
+		"directory": "./public",
+		"run_worker_first": true
 	},
 	"observability": {
 		"enabled": true
@@ -17,6 +18,19 @@
 	"upload_source_maps": true,
 	"compatibility_flags": [
 		"nodejs_compat"
+	],
+	"kv_namespaces": [
+		{
+			"binding": "URLS",
+			"id": "f59bd8afb3ab446cb2e04921c5ea751a"
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "shortlinks-db",
+			"database_id": "e8ed896c-530a-4e0e-b84c-0075378c9bea"
+		}
 	]
 	/**
 	 * Smart Placement

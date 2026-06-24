@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@source "../**/*.{tsx,ts}";
+
+
+@theme {
+  --color-canvas: #010101;
+  --color-surface: #080808;
+  --color-surface-elevated: #1a1a1a;
+  --color-border: #161616;
+  --color-border-strong: #303030;
+  --color-ink: #ffffff;
+  --color-body: #e8e8e8;
+  --color-muted: #929292;
+  --color-muted-soft: #6a6a6a;
+  --color-brand: #7b2ff7;
+  --color-brand-hover: #d633ff;
+  --color-success: #44d62b;
+  --color-success-bg: #0a1a08;
+  --color-danger: #f6166e;
+  --color-danger-bg: #1a0810;
+
+  --font-sans: "Helvetica Neue", Inter, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 w-full px-5 py-3
+      bg-ink text-canvas font-medium rounded-md
+      hover:bg-body transition cursor-pointer border-none;
+  }
+
+  .btn-primary-sm {
+    @apply inline-flex items-center justify-center gap-2 w-auto px-5 py-2.5 text-sm
+      bg-ink text-canvas font-medium rounded-md
+      hover:bg-body transition;
+  }
+
+  .btn-secondary {
+    @apply text-sm px-3 py-1 rounded-md border border-border-strong
+      text-body bg-transparent hover:border-muted transition;
+  }
+
+  .btn-danger {
+    @apply text-sm px-2 py-1 rounded-md border border-danger/30
+      text-danger bg-danger-bg hover:border-danger transition;
+  }
+
+  .input-field {
+    @apply w-full bg-surface-elevated border border-border-strong rounded-md
+      px-3 py-2.5 text-ink placeholder:text-muted-soft
+      focus:outline-none focus:border-brand transition;
+  }
+
+  .link {
+    @apply text-brand hover:text-brand-hover underline underline-offset-2 transition;
+  }
+
+  .card {
+    @apply bg-surface border border-border rounded-lg p-6;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-body mb-1.5;
+  }
+
+  .stat-value {
+    @apply text-2xl font-bold text-ink tabular-nums;
+  }
+
+  .stat-label {
+    @apply text-sm text-muted;
+  }
+
+  .page-title {
+    @apply text-3xl font-medium tracking-tight text-ink;
+  }
+
+  .page-subtitle {
+    @apply text-muted text-sm;
+  }
+}

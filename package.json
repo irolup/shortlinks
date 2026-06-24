@@ -2,15 +2,20 @@
   "name": "shortlinks",
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy --minify",
+    "build:css": "tailwindcss -i ./src/styles/input.css -o ./public/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./src/styles/input.css -o ./public/css/app.css --watch",
+    "dev": "npm run build:css && wrangler dev",
+    "deploy": "npm run build:css && wrangler deploy --minify",
     "cf-typegen": "wrangler types --env-interface CloudflareBindings"
   },
   "dependencies": {
-    "hono": "^4.12.27"
+    "hono": "^4.12.27",
+    "nanoid": "^5.1.15"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.3.1",
     "@types/node": "^26.0.0",
+    "tailwindcss": "^4.3.1",
     "wrangler": "^4.103.0"
   }
 }

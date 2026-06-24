@@ -1,0 +1,6 @@
+-- Migration number: 0001 	 2026-06-23T18:58:28.722Z
+CREATE TABLE links (
+  slug TEXT PRIMARY KEY,
+  url TEXT NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
